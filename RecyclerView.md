@@ -8,6 +8,20 @@
 
 # Добавить компонент RecyclerView на верстку исходного экрана
 Все просто на верстку экрана на котором у нас располагается таблица добавляем компонент RecyclerView, расположение и размер указываем какой необходим для таблицы, чаще всего это будет ширина и высота match_parent если таблица занимает весь экран.
+Пример экрана у которого таблица занимает весь экран
+```
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</FrameLayout>
+```
 # Сверстать в отдельном файле ячейку таблицы
 Создаем отдельный файл верстки. Например item_user.xml, в нем верстаем только ячейку. Пример простой ячейки в которой отображается картинка и текст
 ```
@@ -32,7 +46,7 @@
 </LinearLayout>
 ```
 # Создать класс ViewHolder для ячейки
-Теперь необходимо создать класс который будет хранить ссылки на все изменяемые элементы ячейки и через который мы будем ее конфигурировать. Пример для нашей ячейки
+Теперь необходимо создать класс который будет наследоваться от класса ViewHolder и хранить ссылки на все изменяемые элементы ячейки и через который мы будем ее конфигурировать. Пример для нашей ячейки
 ```
 class UserViewHolder(itemView: View) : ViewHolder(itemView) {
     val avatarImageView: ImageView
@@ -68,3 +82,4 @@ class UsersAdapter: Adapter<UserViewHolder>() {
     }
 }
 ```
+# Связать RecyclerView и Adapter и привязать LayoutManager

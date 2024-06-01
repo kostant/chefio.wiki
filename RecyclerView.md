@@ -83,3 +83,24 @@ class UsersAdapter: Adapter<UserViewHolder>() {
 }
 ```
 # Связать RecyclerView и Adapter и привязать LayoutManager
+```
+class UsersActivity: AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_users)
+
+        // получаем ссылку на RecyclerView
+        val recyclerView: RecyclerView = findViewById(R.id.recyclerView)
+
+        // Создаем Adapter и привязываем его к RecyclerView
+        val adapter = UsersAdapter()
+        recyclerView.adapter = adapter
+
+        // Создаем LayoutManager и привязываем его к RecyclerView
+        // LinearLayoutManager значит что ячейки будут располагаться вертикально последовательно
+        recyclerView.layoutManager = LinearLayoutManager(this)
+    }
+}
+```
+
+После этого у нас на экране должны отобразиться 10 одинаковых ячеек с возможностью скролла

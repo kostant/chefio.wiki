@@ -7,3 +7,23 @@
 * Связать RecyclerView и Adapter и привязать LayoutManager в зависимости от того, как ячейки будут располагаться относительно друг друга
 
 # Добавить компонент RecyclerView на верстку исходного экрана
+Все просто на верстку экрана на котором у нас располагается таблица добавляем компонент RecyclerView, расположение и размер указываем какой необходим для таблицы, чаще всего это будет ширина и высота match_parent если таблица занимает весь экран.
+# Сверстать в отдельном файле ячейку таблицы
+Создаем отдельный файл верстки. Например item_user.xml, в нем верстаем только ячейку. Пример простой ячейки в которой отображается картинка и текст
+`<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    
+    <ImageView
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="center_vertical"/>
+    
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"/>
+
+</LinearLayout>`

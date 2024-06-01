@@ -16,16 +16,31 @@
     android:orientation="horizontal"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
-    
+
     <ImageView
+        android:id="@+id/avatarImageView"
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:layout_gravity="center_vertical"/>
-    
+
     <TextView
+        android:id="@+id/nameTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"/>
 
 </LinearLayout>
 ```
+# Создать класс ViewHolder для ячейки
+Теперь необходимо создать класс который будет хранить ссылки на все изменяемые элементы ячейки и через который мы будем ее конфигурировать. Пример для нашей ячейки
+```
+class UserViewHolder(itemView: View) : ViewHolder(itemView) {
+    val avatarImageView: ImageView
+    val nameTextView: TextView
+    init {
+        avatarImageView = itemView.findViewById(R.id.avatarImageView)
+        nameTextView = itemView.findViewById(R.id.nameTextView)
+    }
+}
+```
+Все элементы, которые мы будем изменять для разных ячеек нужно хранить в отдельном поле внутри класса и инициализировать с помощью findViewById, как avatarImageView и nameTextView в примере выше

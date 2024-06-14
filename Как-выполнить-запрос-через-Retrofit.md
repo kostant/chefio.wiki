@@ -53,8 +53,8 @@ interface ApiService {
 }
 ```
 где
-* POST - метод запроса, необходимо указать GET или POST
-* "reg/" - путь запроса, т.е. та часть которая идет после имени хоста(в "http://pargevdotnet.ru/reg/" http://pargevdotnet.ru - имя хоста, reg/ - путь)
+* `POST` - метод запроса, необходимо указать GET или POST
+* `reg/` - путь запроса, т.е. та часть которая идет после имени хоста(в "http://pargevdotnet.ru/reg/" http://pargevdotnet.ru - имя хоста, reg/ - путь)
 * createUser - имя метода, может быть любым, желательно должно передавать суть запроса
-* @Body user: User вместо User необходимо указать ваш класс с полями запроса
-* Call<RegistrationResponse> вместо RegistrationResponse нужно указать имя вашего класса с полями ответа
+* `@Body user: User` вместо User необходимо указать ваш класс с полями запроса
+* `Call<RegistrationResponse>` вместо RegistrationResponse нужно указать имя вашего класса с полями ответа

@@ -58,3 +58,23 @@ interface ApiService {
 * createUser - имя метода, может быть любым, желательно должно передавать суть запроса
 * `@Body user: User` вместо User необходимо указать ваш класс с полями запроса
 * `Call<RegistrationResponse>` вместо RegistrationResponse нужно указать имя вашего класса с полями ответа
+## Шаг 5. Добавить класс-фабрику
+Проверить есть ли у вас класс-фабрика Retrofit в проекте, если нет добавить, должна содержать следующий код
+```
+object RetrofitClient {
+    private const val BASE_URL = "http://pargevdotnet.ru/"
+
+    private val retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    val apiService: ApiService by lazy {
+        retrofit.create(ApiService::class.java)
+    }
+}
+```
+вместо `http://pargevdotnet.ru/` указать имя хоста вашего сервера
+## Шаг 5. Добавить класс-фабрику

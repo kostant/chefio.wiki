@@ -116,3 +116,11 @@ class CreateActivity : AppCompatActivity(), Callback<RegistrationResponse> {
 ```
 Метод onResponse будет вызываться при успешном выполнении запроса, в нем необходимо описать логику которая будет выполняться после получения результата запроса
 Метод onFailure будет вызываться в случае ошибки, например если нет интернета
+## Шаг 7. Вызвать запрос в коде
+Добавить вызов запроса, например на клик по кнопке
+```
+fun onClick(view: View) {
+        val user = User("admin11", "admin11")
+        RetrofitClient.apiService.createUser(user).enqueue(this)
+}
+```
